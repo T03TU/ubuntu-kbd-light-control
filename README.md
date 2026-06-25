@@ -324,3 +324,4 @@ Replace the `_sysfs_write` calls in `KeyboardController` with D-Bus method calls
 | CLI mode | `main.py --brightness 2 --effect breathing` for scripting |
 # ubuntu-kbd-light-control
 # ubuntu-kbd-light-control
+# ubuntu-kbd-light-control
