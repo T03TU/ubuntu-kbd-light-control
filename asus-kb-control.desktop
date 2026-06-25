@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ASUS KB Control
+Comment=Keyboard Lighting Control Center for ASUS TUF FX516PE
+Exec=python3 /opt/asus-kb-control/main.py
+Icon=input-keyboard
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=keyboard;backlight;lighting;asus;tuf;
+StartupNotify=true

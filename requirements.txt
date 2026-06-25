@@ -1,0 +1,12 @@
+# asus-kb-control requirements
+#
+# This project uses only Python standard library modules plus tkinter.
+# tkinter ships with CPython but requires a separate system package on Ubuntu.
+#
+# On Ubuntu / Debian:
+#   sudo apt install python3-tk
+#
+# No pip packages are required.
+#
+# Optional (for developers running tests):
+# pytest>=7.0

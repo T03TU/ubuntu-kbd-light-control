@@ -1,0 +1,21 @@
+# /etc/udev/rules.d/99-asus-kbd-backlight.rules
+#
+# Allow members of the 'input' group to control ASUS keyboard brightness
+# and effect mode without root privileges.
+#
+# Installation:
+#   sudo cp 99-asus-kbd-backlight.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#   sudo usermod -aG input $USER   # log out and back in after this
+
+# Brightness (0-3)
+SUBSYSTEM=="leds", KERNEL=="asus::kbd_backlight", \
+    ACTION=="add|change", \
+    RUN+="/bin/chgrp input /sys/class/leds/asus::kbd_backlight/brightness", \
+    RUN+="/bin/chmod g+w  /sys/class/leds/asus::kbd_backlight/brightness"
+
+# Effect mode (kbd_rgb_mode) — kernel ≥ 5.17
+SUBSYSTEM=="platform", DRIVER=="asus-nb-wmi", \
+    ACTION=="add|change", \
+    RUN+="/bin/chgrp input /sys/bus/platform/devices/asus-nb-wmi/kbd_rgb_mode", \
+    RUN+="/bin/chmod g+w  /sys/bus/platform/devices/asus-nb-wmi/kbd_rgb_mode"
